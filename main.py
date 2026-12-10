@@ -7,9 +7,15 @@ LINE = (
     "and eleven minutes of courtesy later, here I am."
 )
 
-assert "\n" not in LINE
-assert 1 <= len(LINE) <= 120
+OUTPUT_PATH = "/output/entry.txt"
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(LINE + "\n")
+
+def validate(line):
+    assert "\n" not in line
+    assert 1 <= len(line) <= 120
+    return line
+
+
+os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
+    f.write(validate(LINE) + "\n")
